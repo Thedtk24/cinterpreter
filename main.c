@@ -53,9 +53,10 @@ int main(){
             //printf("ops = %d ; ", count_ops(buffer, SIZE));
 
             int ops = count_ops(buffer, SIZE);
-
+            if(ops == 0) continue; 
+            // if i pass a string it will not count any ops
+            // and the values will be empty so when it comes to printing them it will print garbage
             
-
             int *values = malloc((ops + 1) * sizeof(int));
             char *operators = malloc((ops + 1) * sizeof(char));
 
@@ -77,11 +78,20 @@ int main(){
             int n_values = extract_numbers(buffer, values);
             if(n_values != ops + 1 && ops > 0){
                 fprintf(stderr, "Error : number of values != number of operators + 1\n");
+                /*here we have error but you continue on printing*/
+                free(operators);
+                free(values);
+                continue;
             }
 
 
+            /*after the error the code goes there and prints garbage*/
             reduce_md(values, operators, &ops);
             printf("%d\n", evaluate(values, operators, ops));
+
+            /*you forgot this*/
+            free(operators);
+            free(values);
         }
 
         

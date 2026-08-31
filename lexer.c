@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include <stdlib.h>
 
 /* ASCII VALUES
@@ -55,5 +54,6 @@ void extract_ops(char *tokens, char *operators, int size){
         i++;
     }
 
-    operators[size + 1] = '\0';
+    /*fixed the indexing you where putting the null terminator one slot after*/
+    operators[size] = '\0';
 }

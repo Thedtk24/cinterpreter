@@ -9,8 +9,8 @@ OBJS = $(SRCS:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) -lm
-	./main 
+	$(CC) $(CFLAGS) $(OBJS) -o $(NAME) -lm 
+	./main
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
