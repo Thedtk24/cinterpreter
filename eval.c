@@ -1,7 +1,5 @@
 /* Author : Thed Arthur, Jan. 2026 */
 
-#include <stdio.h>
-#include <stdlib.h>
 #include "eval.h"
 
 void reduce_md(int *values, char *ops, int *n_ops){
